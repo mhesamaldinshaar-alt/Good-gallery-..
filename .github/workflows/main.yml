@@ -13,16 +13,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project files
+      - name: Unzip and prepare project files
         run: |
           if [ -f "untitled.zip" ]; then
             unzip -q untitled.zip
+            if [ -d "untitled" ]; then
+              cp -r untitled/* .
+              rm -rf untitled
+            fi
           fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
+
           distribution: 'temurin'
           cache: 'gradle'
 
